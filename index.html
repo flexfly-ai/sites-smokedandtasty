@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind CSS v4 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Lenis smooth scrolling -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- SEO -->
+  <title>Smoked and Tasty — Gourmet Catering in San Diego</title>
+  <meta name="description" content="Premier full-service catering company serving San Diego County and North County, specializing in unforgettable culinary experiences. From intimate home gatherings to grand wedding banquets.">
+  <meta property="og:title" content="Smoked and Tasty — Gourmet Catering">
+  <meta property="og:description" content="Premier full-service catering company specializing in open-fire grilling, smoked meats, and custom grazing tables in San Diego County.">
+  <meta property="og:image" content="images/hero.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- Schema.org LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Smoked and Tasty",
+    "description": "Premier full-service catering company serving San Diego County",
+    "address": { "@type": "PostalAddress", "streetAddress": "138 West Grand Avenue", "addressLocality": "Escondido", "addressRegion": "CA", "postalCode": "92025" },
+    "telephone": "(760) 978-9680",
+    "email": "smoked.cured.tasty@gmail.com",
+    "openingHours": "Tu-Sa 09:00-17:00",
+    "url": "https://smokedandtasty.flexfly.ai",
+    "sameAs": ["https://www.facebook.com/smokedandtastySD/", "https://www.instagram.com/smokedandtasty/"]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2c2c2c;
+      --accent: #d4844a;
+      --light: #f8f7f4;
+      --text: #333333;
+      --text-light: #666666;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .text-accent { color: var(--accent); }
+    .bg-accent { background-color: var(--accent); }
+    .bg-light { background-color: var(--light); }
+    .bg-primary { background-color: var(--primary); }
+
+    /* Hero background pattern */
+    .hero-bg {
+      background: linear-gradient(rgba(44, 44, 44, 0.7), rgba(44, 44, 44, 0.8)), url('images/hero.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    /* Smooth reveal animation setup */
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px);
+    }
+
+    /* Custom button */
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 2rem;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #c57640;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 132, 74, 0.3);
+    }
+
+    /* Gallery hover effects */
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 1rem;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      transition: transform 0.4s ease;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Navigation */
+    .nav-link {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--accent);
+    }
+
+    /* Service cards */
+    .service-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      border: 1px solid #f0f0f0;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+
+    /* Contact form */
+    .form-input {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid #e5e5e5;
+      border-radius: 0.5rem;
+      font-family: 'DM Sans', sans-serif;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Testimonials */
+    .testimonial-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border-left: 4px solid var(--accent);
+    }
+
+    .stars {
+      color: #ffc107;
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      
+      .hero-subtitle {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 bg-black bg-opacity-90 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-4">
+        <div class="flex items-center space-x-2">
+          <img src="images/logo.png" alt="Smoked and Tasty" class="h-8">
+          <span class="text-white font-display text-xl font-bold">Smoked and Tasty</span>
+        </div>
+        <div class="hidden md:flex space-x-6">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#gallery" class="nav-link">Gallery</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <a href="tel:7609789680" class="btn-primary">Call Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-bg min-h-screen flex items-center justify-center text-center text-white relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="hero-title font-display text-5xl md:text-7xl font-bold mb-6 leading-tight">
+        <span class="block">Gourmet</span>
+        <span class="block text-accent">Catering</span>
+        <span class="block">Perfected</span>
+      </h1>
+      <p class="hero-subtitle text-xl md:text-2xl mb-8 text-gray-200 font-light">
+        Premier full-service catering for unforgettable culinary experiences across San Diego County
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a href="#contact" class="btn-primary text-lg">Plan Your Event</a>
+        <a href="tel:7609789680" class="text-white border border-white px-8 py-4 rounded-full hover:bg-white hover:text-gray-900 transition-all">
+          (760) 978-9680
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 bg-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <h2 class="font-display text-4xl md:text-5xl font-bold text-primary mb-6">Our Story</h2>
+          <p class="text-lg mb-6 text-text-light">
+            Smoked and Tasty was born out of passion, nostalgia, and a little bit of boredom. In early 2020, when the world came to a standstill due to COVID-19, we found ourselves at home, missing the rich, smoky flavors of European childhood.
+          </p>
+          <p class="text-lg mb-6 text-text-light">
+            What started as an experiment with a home smoker quickly turned into an obsession. We began smoking chicken, fish, and other meats, perfecting our techniques and experimenting with different flavors. After sharing with neighbors and getting enthusiastic responses, we made the bold decision to turn this passion into a real business.
+          </p>
+          <p class="text-lg mb-8 text-text-light">
+            By 2023, we discovered that catering was where we truly thrived. Today, we specialize in creating handcrafted, eye-catching catering spreads that make every event unforgettable.
+          </p>
+          <div class="flex items-center space-x-6">
+            <div class="text-center">
+              <div class="font-display text-3xl font-bold text-accent">4.6★</div>
+              <div class="text-sm text-text-light">59 Reviews</div>
+            </div>
+            <div class="text-center">
+              <div class="font-display text-3xl font-bold text-accent">1000+</div>
+              <div class="text-sm text-text-light">Events Catered</div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <img src="images/gallery-1.jpg" alt="Smoked and Tasty catering" class="w-full h-96 object-cover rounded-2xl shadow-lg" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-primary mb-6">Our Services</h2>
+        <p class="text-xl text-text-light max-w-3xl mx-auto">
+          From intimate gatherings to grand celebrations, we bring exceptional flavor and presentation to every event
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="service-card reveal">
+          <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="flame" class="w-6 h-6 text-white"></i>
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-4 text-primary">Open-Fire Grilling</h3>
+          <p class="text-text-light">
+            Expertly grilled meats and vegetables cooked over open flames, bringing authentic smoky flavors to your event.
+          </p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="utensils" class="w-6 h-6 text-white"></i>
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-4 text-primary">Full-Service Catering</h3>
+          <p class="text-text-light">
+            Complete event services including cooking, serving, cleanup, tableware, and furniture. We handle everything.
+          </p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="wine" class="w-6 h-6 text-white"></i>
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-4 text-primary">Custom Grazing Tables</h3>
+          <p class="text-text-light">
+            Show-stopping grazing tables with artisanal cheeses, meats, fresh fruits, and custom styling to match your event.
+          </p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="fish" class="w-6 h-6 text-white"></i>
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-4 text-primary">Artisan Smoked Fish</h3>
+          <p class="text-text-light">
+            Our signature smoked salmon, salmon jerky, and salmon bellies crafted using traditional European techniques.
+          </p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="heart" class="w-6 h-6 text-white"></i>
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-4 text-primary">Wedding Catering</h3>
+          <p class="text-text-light">
+            Make your special day unforgettable with personalized menus and elegant presentation for weddings of all sizes.
+          </p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="briefcase" class="w-6 h-6 text-white"></i>
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-4 text-primary">Corporate Events</h3>
+          <p class="text-text-light">
+            Professional catering for corporate luncheons, meetings, and special events with customizable menu options.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="py-20 bg-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-primary mb-6">Our Work</h2>
+        <p class="text-xl text-text-light">
+          Every event is unique, every dish is crafted with passion
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="gallery-item h-80 reveal">
+          <img src="images/gallery-2.jpg" alt="Catering spread" loading="lazy">
+        </div>
+        <div class="gallery-item h-80 reveal">
+          <img src="images/gallery-3.jpg" alt="Elegant table setting" loading="lazy">
+        </div>
+        <div class="gallery-item h-80 reveal">
+          <img src="images/gallery-4.jpg" alt="Grilled specialties" loading="lazy">
+        </div>
+        <div class="gallery-item h-80 reveal">
+          <img src="images/gallery-5.jpg" alt="Artisan presentation" loading="lazy">
+        </div>
+        <div class="gallery-item h-80 reveal">
+          <img src="images/gallery-6.jpg" alt="Custom grazing table" loading="lazy">
+        </div>
+        <div class="gallery-item h-80 reveal">
+          <img src="images/gallery-1.jpg" alt="Full service setup" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-primary mb-6">What Clients Say</h2>
+        <p class="text-xl text-text-light">
+          Every event tells a story of exceptional flavor and service
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="testimonial-card reveal">
+          <div class="stars mb-4">★★★★★</div>
+          <p class="text-text-light mb-4 italic">
+            "Everyone was amazed at how well everything was seasoned. I was looking for authentically good catering. Smoked and Tasty more than delivered."
+          </p>
+          <div class="font-semibold text-primary">Corporate Client</div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="stars mb-4">★★★★★</div>
+          <p class="text-text-light mb-4 italic">
+            "The grazing tables are show-stoppers! Packed with delicious cheeses, meats, fresh fruits, and beautiful presentation. Perfect for our event."
+          </p>
+          <div class="font-semibold text-primary">Wedding Client</div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="stars mb-4">★★★★★</div>
+          <p class="text-text-light mb-4 italic">
+            "Full-service catering that handles everything from cooking to cleanup. Made hosting stress-free and the food was outstanding."
+          </p>
+          <div class="font-semibold text-primary">Private Event</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 bg-primary text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div class="reveal">
+          <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Let's Create Something Unforgettable</h2>
+          <p class="text-xl mb-8 text-gray-300">
+            Ready to plan your next event? We'd love to discuss how we can make it extraordinary.
+          </p>
+
+          <div class="space-y-6">
+            <div class="flex items-center space-x-4">
+              <i data-lucide="phone" class="w-6 h-6 text-accent"></i>
+              <div>
+                <div class="font-semibold">Call Us</div>
+                <a href="tel:7609789680" class="text-gray-300 hover:text-accent">(760) 978-9680</a>
+              </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+              <i data-lucide="mail" class="w-6 h-6 text-accent"></i>
+              <div>
+                <div class="font-semibold">Email</div>
+                <a href="mailto:smoked.cured.tasty@gmail.com" class="text-gray-300 hover:text-accent">smoked.cured.tasty@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+              <i data-lucide="map-pin" class="w-6 h-6 text-accent"></i>
+              <div>
+                <div class="font-semibold">Location</div>
+                <div class="text-gray-300">138 West Grand Avenue<br>Escondido, CA 92025</div>
+              </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+              <i data-lucide="clock" class="w-6 h-6 text-accent"></i>
+              <div>
+                <div class="font-semibold">Hours</div>
+                <div class="text-gray-300">By appointment only<br>Tuesday - Saturday</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex space-x-4 mt-8">
+            <a href="https://www.facebook.com/smokedandtastySD/" target="_blank" class="w-10 h-10 bg-accent rounded-full flex items-center justify-center hover:bg-opacity-80 transition-all">
+              <i data-lucide="facebook" class="w-5 h-5 text-white"></i>
+            </a>
+            <a href="https://www.instagram.com/smokedandtasty/" target="_blank" class="w-10 h-10 bg-accent rounded-full flex items-center justify-center hover:bg-opacity-80 transition-all">
+              <i data-lucide="instagram" class="w-5 h-5 text-white"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <form class="space-y-6">
+            <div>
+              <input type="text" placeholder="Your Name" class="form-input text-gray-900" required>
+            </div>
+            <div>
+              <input type="email" placeholder="Email Address" class="form-input text-gray-900" required>
+            </div>
+            <div>
+              <input type="tel" placeholder="Phone Number" class="form-input text-gray-900">
+            </div>
+            <div>
+              <input type="text" placeholder="Event Type & Date" class="form-input text-gray-900">
+            </div>
+            <div>
+              <textarea placeholder="Tell us about your event..." rows="4" class="form-input text-gray-900"></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full text-center">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-gray-400 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <div class="flex items-center space-x-2 mb-4">
+            <img src="images/logo.png" alt="Smoked and Tasty" class="h-6">
+            <span class="text-white font-display text-lg font-bold">Smoked and Tasty</span>
+          </div>
+          <p class="text-sm">
+            Premier gourmet catering for unforgettable events across San Diego County.
+          </p>
+        </div>
+        
+        <div>
+          <h4 class="text-white font-semibold mb-4">Contact</h4>
+          <div class="space-y-2 text-sm">
+            <div>138 West Grand Avenue</div>
+            <div>Escondido, CA 92025</div>
+            <div>(760) 978-9680</div>
+            <div>smoked.cured.tasty@gmail.com</div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Follow Us</h4>
+          <div class="flex space-x-4">
+            <a href="https://www.facebook.com/smokedandtastySD/" target="_blank" class="hover:text-accent transition-colors">Facebook</a>
+            <a href="https://www.instagram.com/smokedandtasty/" target="_blank" class="hover:text-accent transition-colors">Instagram</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
+        <p>&copy; 2026 Smoked and Tasty. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Initialize icons
+    lucide.createIcons();
+
+    // Initialize Lenis smooth scrolling
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      direction: 'vertical',
+      gestureDirection: 'vertical',
+      smooth: true,
+      mouseMultiplier: 1,
+      smoothTouch: false,
+      touchMultiplier: 2,
+      infinite: false,
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+
+    // Register GSAP plugins
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Update ScrollTrigger on Lenis scroll
+    lenis.on('scroll', ScrollTrigger.update);
+
+    // GSAP Animations
+    gsap.utils.toArray('.reveal').forEach(element => {
+      gsap.from(element, {
+        y: 60,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: element,
+          start: 'top 85%',
+          toggleActions: 'play none none none'
+        }
+      });
+    });
+
+    // Hero text animation
+    gsap.from('.hero-title span', {
+      y: 100,
+      opacity: 0,
+      duration: 1.2,
+      stagger: 0.15,
+      ease: 'power4.out',
+      delay: 0.5
+    });
+
+    gsap.from('.hero-subtitle', {
+      y: 50,
+      opacity: 0,
+      duration: 1,
+      ease: 'power3.out',
+      delay: 1.2
+    });
+
+    // Service cards staggered animation
+    gsap.from('.service-card', {
+      y: 80,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#services',
+        start: 'top 80%'
+      }
+    });
+
+    // Gallery items staggered animation
+    gsap.from('.gallery-item', {
+      scale: 0.8,
+      opacity: 0,
+      duration: 0.6,
+      stagger: 0.1,
+      ease: 'back.out(1.7)',
+      scrollTrigger: {
+        trigger: '#gallery',
+        start: 'top 85%'
+      }
+    });
+
+    // Testimonial cards animation
+    gsap.from('.testimonial-card', {
+      y: 60,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.15,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '.testimonial-card',
+        start: 'top 85%'
+      }
+    });
+
+    // Parallax effect for hero background
+    gsap.to('.hero-bg', {
+      yPercent: -50,
+      scrollTrigger: {
+        trigger: '.hero-bg',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true
+      }
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          lenis.scrollTo(target, { offset: -80, duration: 1.5 });
+        }
+      });
+    });
+
+    // Form submission
+    document.querySelector('form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Simple form validation and submission
+      const formData = new FormData(this);
+      
+      // Add basic animation feedback
+      gsap.to(this.querySelector('button'), {
+        scale: 0.95,
+        duration: 0.1,
+        yoyo: true,
+        repeat: 1,
+        ease: 'power2.inOut'
+      });
+      
+      // Here you would typically send the form data to your backend
+      alert('Thank you for your message! We\'ll get back to you soon.');
+      
+      // Reset form
+      this.reset();
+    });
+
+    // Mobile menu toggle (basic)
+    const mobileMenuButton = document.querySelector('[data-mobile-menu]');
+    const mobileMenu = document.querySelector('[data-mobile-menu-content]');
+    
+    if (mobileMenuButton && mobileMenu) {
+      mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body>
+</html>
